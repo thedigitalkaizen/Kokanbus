@@ -62,32 +62,58 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .lang button.on{background:var(--blue);color:#fff}
 
 /* hero */
-.hero{background:linear-gradient(180deg,#F3F7FF 0%,#fff 100%);padding:56px 0 0;overflow:hidden}
-.hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.06}
+.hero{position:relative;background:linear-gradient(180deg,#EEF4FF 0%,#F7FAFF 70%,#fff 100%);padding:64px 0 36px;overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;width:64%;height:80%;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#EEF4FF 0%,rgba(238,244,255,.8) 22%,rgba(238,244,255,0) 55%),linear-gradient(0deg,#F5F9FF 0%,rgba(245,249,255,0) 35%)}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:780px}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .line > span{display:block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 .line:nth-child(2) > span{animation-delay:.15s;color:var(--blue)}
-.hero .lead{color:var(--muted);font-size:18px;max-width:620px;margin:18px auto 30px}
-.search{background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);padding:10px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;max-width:880px;margin:0 auto;text-align:left;position:relative;z-index:3}
-.field{padding:10px 16px;border-radius:12px;transition:background .2s}
-.field:hover,.field:focus-within{background:var(--bg)}
-.field + .field{border-left:1px solid var(--line)}
+.hero h1 .line:nth-child(2) > span{animation-delay:.15s}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{color:#374151;font-size:18px;max-width:470px;margin:20px 0 40px}
+.tabs{display:flex;gap:6px;position:relative;z-index:3}
+.tabs button{display:flex;align-items:center;gap:8px;padding:15px 22px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:color .2s,background .2s}
+.tabs button:hover{color:var(--blue)}
+.tabs button.on{background:#fff;color:var(--blue)}
+.tabs svg{width:19px;height:19px}
+.search{background:#fff;border-radius:0 18px 18px 18px;box-shadow:var(--shadow-lg);padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;position:relative;z-index:3;border:1px solid var(--line)}
+.field{padding:8px 14px;border-radius:12px;border:1px solid var(--line);transition:border-color .2s}
+.field:hover,.field:focus-within{border-color:var(--blue)}
 .field label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
 .field label svg{width:14px;height:14px}
 .field select,.field input{width:100%;border:0;background:transparent;font:600 16px inherit;font-family:inherit;color:var(--ink);padding:4px 0;outline:none}
-.search .btn{height:auto;min-height:60px;padding:0 28px}
-.assure{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:18px auto 0;font-size:13px;color:var(--muted)}
+.search .btn{height:auto;min-height:56px;padding:0 26px}
+.assure{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font-size:13px;color:var(--muted)}
 .assure span{display:inline-flex;align-items:center;gap:6px}
 .assure svg{width:16px;height:16px;color:var(--green)}
 .paychips{display:inline-flex;gap:6px}
 .paychips b{font-size:11px;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 7px;color:#334155}
-.hero-img{position:relative;margin:-30px auto 0;max-width:1080px;border-radius:24px 24px 0 0;overflow:hidden;aspect-ratio:21/8;background:var(--blue-100)}
-.hero-img img{width:100%;height:100%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
-.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 30%)}
 @keyframes kb{to{transform:scale(1.07)}}
+.trust3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;max-width:1000px}
+.trust3 > div{display:flex;gap:14px;align-items:center}
+.trust3 b{display:block;font-size:15px}
+.trust3 span{font-size:13px;color:var(--muted)}
+.ib{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
+.ib.blue{background:var(--blue)} .ib.green{background:#16A34A} .ib.amber{background:#F59E0B}
+
+/* deals banner */
+.deals{background:linear-gradient(100deg,#1E50E0 0%,#2F6BFF 60%,#5A8DFF 100%);color:#fff;border-radius:22px;display:grid;grid-template-columns:auto 1fr .8fr;gap:24px;align-items:center;padding:32px 0 32px 36px;overflow:hidden}
+.deals-ico{width:54px;height:54px;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;align-self:start}
+.deals h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:10px 0 4px;letter-spacing:-.01em}
+.deals p{opacity:.9;font-size:15px}
+.deals-form{display:flex;gap:8px;margin-top:18px;max-width:480px}
+.deals-form input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:0 14px;height:44px;font-size:15px;font-family:inherit;outline:none}
+.deals-form input::placeholder{color:rgba(255,255,255,.78)}
+.deals-form .btn{height:44px;background:#fff;color:var(--blue);box-shadow:none}
+.deals-art{align-self:stretch;position:relative;min-height:210px;margin:-32px 0}
+.deals-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.deals-art svg{position:absolute;left:-18%;top:16%;width:60%;z-index:2;color:#fff}
 
 /* road under hero */
-.road-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 26px 6px;margin:-34px auto 0;max-width:1000px;position:relative;z-index:3}
+.road-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 26px 6px;margin:40px auto 0;max-width:1000px;position:relative;z-index:3}
 .road-title{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .road-title b{color:var(--blue)}
 .road{position:relative;padding:8px 0 18px}
@@ -135,7 +161,12 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .why p{font-size:13px;color:var(--muted);margin-top:2px}
 
 /* routes */
-.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.route .row2{display:flex;justify-content:space-between;align-items:end;font-size:13px;color:var(--muted)}
+.route .row2 span{display:inline-flex;align-items:center;gap:6px}
+.route .row2 svg{width:16px;height:16px}
+.route .amt{font-size:22px;font-weight:800;line-height:1}
+.route .amt.txt{font-size:15px;white-space:nowrap}
 .route{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .route:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 .route .img{position:relative;aspect-ratio:16/9;background:var(--blue-100);overflow:hidden}
@@ -284,10 +315,14 @@ footer.site a:hover{color:#fff}
   section{padding:60px 0}
   .menu,.nav-right .manage{display:none}
   .search{grid-template-columns:1fr 1fr}
-  .field + .field{border-left:0}
   .search .btn{grid-column:span 2;min-height:52px}
-  .hero-img{aspect-ratio:16/9;margin-top:24px;border-radius:18px}
-  .road-wrap{margin-top:-24px}
+  .hero{padding-top:40px}
+  .hero-photo{width:100%;height:420px}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(238,244,255,.35) 0%,rgba(238,244,255,.8) 45%,#EEF4FF 75%)}
+  .trust3{grid-template-columns:1fr;gap:14px}
+  .routes{grid-template-columns:1fr 1fr}
+  .deals{grid-template-columns:1fr;padding:28px 24px}
+  .deals-art{display:none}
   .features,.types,.why,.steps{grid-template-columns:1fr 1fr}
   .routes{grid-template-columns:1fr 1fr}
   .offer,.voice .wrap,.hire,.tt,.app{grid-template-columns:1fr}
@@ -303,8 +338,11 @@ footer.site a:hover{color:#fff}
   .mbar a{height:46px;font-size:14px;padding:0 10px}
 }
 @media (max-width:560px){
-  .search{grid-template-columns:1fr}
-  .search .btn{grid-column:auto}
+  .search{padding:12px}
+  .search .field:nth-child(-n+2){grid-column:span 2}
+  .tabs{gap:4px}
+  .tabs button{flex:1;flex-direction:column;gap:4px;padding:10px 4px;font-size:12px}
+  .hero .lead{font-size:16px;margin-bottom:28px}
   .features,.types,.why,.steps,.routes{grid-template-columns:1fr}
   .types{grid-template-columns:1fr 1fr}
   .road-stops .minor{display:none}
@@ -344,27 +382,39 @@ footer.site a:hover{color:#fff}
   </div>
 </header>
 
-<section class="hero center" id="book" style="padding-bottom:0">
+<section class="hero" id="book">
+  <div class="hero-photo fade-in" style="animation-delay:.2s"><img src="https://gst-contracts.s3.ap-southeast-1.amazonaws.com/uploads/bcc/cms/asset/avatar/517484/banner_Konkan-Tours-_-Travels.png" alt="Konkan Tours & Travels sleeper bus on the highway at dusk"></div>
   <div class="wrap">
-    <h1><span class="line"><span data-i18n="h1a">Sleep in Mumbai.</span></span><span class="line"><span data-i18n="h1b">Wake up in Konkan.</span></span></h1>
+    <p class="eyebrow fade-in" data-i18n="eyebrow">Overnight Konkan sleepers</p>
+    <h1><span class="line"><span data-i18n="h1a">Sleep in Mumbai.</span></span><span class="line"><span data-i18n="h1b">Wake up in <em>Konkan.</em></span></span></h1>
     <p class="lead fade-in" style="animation-delay:.35s" data-i18n="lead">Overnight AC sleeper buses to Chiplun, Kankavli, Kudal, Sawantwadi and Goa — boarding from Mumbai, Panvel, Pen and Mangaon every evening.</p>
 
+    <div class="tabs fade-in" style="animation-delay:.45s" role="tablist">
+      <button class="on" data-tab="bus"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg><span data-i18n="tab_bus">Bus tickets</span></button>
+      <button data-tab="Bus hire"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-i18n="tab_hire">Bus hire</span></button>
+      <button data-tab="Car hire"><svg class="i" viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-6h9L18 17M8 11l1-3h6l1 3"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg><span data-i18n="tab_car">Car hire</span></button>
+      <button data-tab="Package"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span data-i18n="tab_pkg">Packages</span></button>
+    </div>
     <form class="search fade-in" style="animation-delay:.5s" onsubmit="event.preventDefault();location.href='https://www.konkanbus.net/index.html';">
       <div class="field"><label for="from"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="f_from">From</span></label>
         <select id="from"><option>Mumbai</option><option>Panvel</option><option>Pen</option><option>Mangaon</option><option>Goa</option><option>Sawantwadi</option><option>Kudal</option><option>Kankavli</option><option>Chiplun</option></select></div>
       <div class="field"><label for="to"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="f_to">To</span></label>
         <select id="to"><option>Goa</option><option>Sawantwadi</option><option>Kudal</option><option>Kankavli</option><option>Rajapur</option><option>Lanja</option><option>Chiplun</option><option>Khed</option><option>Mumbai</option></select></div>
-      <div class="field"><label for="date"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="f_date">Travel date</span></label><input id="date" type="date"></div>
-      <button class="btn btn-blue" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="f_go">Find buses</span></button>
+      <div class="field"><label for="date"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="f_date">Depart</span></label><input id="date" type="date"></div>
+      <div class="field"><label for="ret"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="f_ret">Return (optional)</span></label><input id="ret" type="date"></div>
+      <button class="btn btn-blue" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="f_go">Search buses</span></button>
     </form>
 
     <div class="assure fade-in" style="animation-delay:.65s">
       <span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i18n="a_secure">Secure payment</span> <span class="paychips"><b>UPI</b><b>VISA</b><b>Mastercard</b><b>RuPay</b><b>Net banking</b></span></span>
       <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a_cancel">Cancel online from Manage Booking</span></span>
-      <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="a_ticket">Instant e-ticket on SMS</span></span>
     </div>
 
-    <div class="hero-img fade-in" style="animation-delay:.6s"><img src="https://gst-contracts.s3.ap-southeast-1.amazonaws.com/uploads/bcc/cms/asset/avatar/517484/banner_Konkan-Tours-_-Travels.png" alt="Konkan Tours & Travels sleeper bus"></div>
+    <div class="trust3 fade-in" style="animation-delay:.75s">
+      <div><div class="ib blue"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b data-i18n="tr1">Secure online booking</b><span data-i18n="tr1s">Buy direct from Konkan Tours</span></div></div>
+      <div><div class="ib green"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><b data-i18n="tr2">Phone &amp; WhatsApp help</b><span data-i18n="tr2s">Talk to a real person</span></div></div>
+      <div><div class="ib amber"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><div><b data-i18n="a_ticket">Instant e-ticket on SMS</b><span data-i18n="tr3s">Board with your phone</span></div></div>
+    </div>
 
     <div class="road-wrap fade-in" style="animation-delay:.9s" aria-hidden="true">
       <div class="road-title"><span data-i18n="road_t">Tonight's run</span><b>Mumbai → Goa</b></div>
@@ -404,14 +454,18 @@ footer.site a:hover{color:#fff}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="offer">
-      <div class="txt">
+    <div class="deals">
+      <div class="deals-ico"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+      <div>
         <div class="fest-tabs" id="festTabs"></div>
         <h3 id="festTitle"></h3>
         <p id="festText"></p>
-        <a class="btn btn-white" href="#book" id="festCta"></a>
+        <form class="deals-form" id="alertForm"><input id="alertPhone" type="tel" inputmode="numeric" placeholder="Your WhatsApp number" aria-label="WhatsApp number"><button class="btn" type="submit" data-i18n="al_btn">Notify me</button></form>
       </div>
-      <div class="pic"><img loading="lazy" src="https://gst-contracts.s3.ap-southeast-1.amazonaws.com/uploads/bcc/cms/asset/avatar/457301/banner_Banner.png" alt="Konkan Tours bus"></div>
+      <div class="deals-art">
+        <img loading="lazy" src="https://gst-contracts.s3.ap-southeast-1.amazonaws.com/uploads/bcc/cms/asset/avatar/457301/banner_Banner.png" alt="Konkan Tours bus">
+        <svg viewBox="0 0 200 60" fill="none" aria-hidden="true"><path d="M2 50 C60 50 80 10 150 18" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".8"/><rect x="150" y="8" width="30" height="14" rx="3" fill="currentColor"/><circle cx="157" cy="23" r="3" fill="currentColor"/><circle cx="173" cy="23" r="3" fill="currentColor"/></svg>
+      </div>
     </div>
   </div>
 </section>
@@ -431,7 +485,7 @@ footer.site a:hover{color:#fff}
 <section id="routes" style="background:var(--bg)">
   <div class="wrap">
     <div class="sec-row">
-      <div><h2 class="h2" data-i18n="routes_h">Where are you heading home to?</h2><p class="sub-h" data-i18n="routes_s">Our most booked routes. Lowest fare shown.</p></div>
+      <div><p class="eyebrow" data-i18n="routes_e">Most booked routes</p><h2 class="h2" data-i18n="routes_h">Where are you heading home to?</h2><p class="sub-h" data-i18n="routes_s">Our most booked routes. Lowest fare shown.</p></div>
       <a class="pill-link" href="#timetable" data-i18n="all_routes">View all routes</a>
     </div>
     <div class="routes" id="routeCards"></div>
@@ -564,15 +618,6 @@ footer.site a:hover{color:#fff}
   </div>
 </section>
 
-<section style="padding:0">
-  <div class="wrap">
-    <div class="alerts">
-      <div><h3 data-i18n="al_h">Get festival seat alerts</h3><p data-i18n="al_s">We'll WhatsApp you when Ganpati, Diwali and May bookings open.</p></div>
-      <form id="alertForm"><input id="alertPhone" type="tel" inputmode="numeric" placeholder="WhatsApp number" aria-label="WhatsApp number"><button class="btn btn-blue" type="submit" data-i18n="al_btn">Notify me</button></form>
-    </div>
-  </div>
-</section>
-
 <footer class="site">
   <div class="wrap">
     <div class="cols">
@@ -627,9 +672,11 @@ const CONFIG = {
 /* ---------- Marathi strings (have a native speaker proofread) ---------- */
 const MR = {
   nav_routes:'मार्ग', nav_tt:'वेळापत्रक', nav_coaches:'आमच्या बस', nav_hire:'बस भाड्याने', nav_faq:'प्रश्नोत्तरे', nav_manage:'बुकिंग पहा', book_now:'आत्ता बुक करा',
-  h1a:'मुंबईत झोपा.', h1b:'कोकणात जागे व्हा.',
+  h1a:'मुंबईत झोपा.', h1b:'<em>कोकणात</em> जागे व्हा.', eyebrow:'रात्रीच्या कोकण स्लीपर बस',
+  tab_bus:'बस तिकीट', tab_hire:'बस भाड्याने', tab_car:'कार भाड्याने', tab_pkg:'पॅकेज', f_ret:'परतीची तारीख (ऐच्छिक)',
+  tr1:'सुरक्षित ऑनलाइन बुकिंग', tr1s:'थेट कोकण टूर्सकडून खरेदी करा', tr2:'फोन आणि WhatsApp मदत', tr2s:'खऱ्या माणसाशी बोला', tr3s:'फोनवरूनच बसमध्ये चढा', routes_e:'सर्वाधिक बुक होणारे मार्ग',
   lead:'मुंबई, पनवेल, पेण आणि माणगाव येथून दररोज संध्याकाळी चिपळूण, कणकवली, कुडाळ, सावंतवाडी आणि गोव्यासाठी एसी स्लीपर बस.',
-  f_from:'कुठून', f_to:'कुठे', f_date:'प्रवासाची तारीख', f_go:'बस शोधा',
+  f_from:'कुठून', f_to:'कुठे', f_date:'जाण्याची तारीख', f_go:'बस शोधा',
   a_secure:'सुरक्षित पेमेंट', a_cancel:'मॅनेज बुकिंगमधून ऑनलाइन रद्द करा', a_ticket:'SMS वर लगेच ई-तिकीट',
   road_t:'आजचा प्रवास',
   ft1:'रोजच्या बस', ft1s:'मुंबईहून, सायं 5:30–9:15', ft2:'बसण्याची ठिकाणे', ft2s:'मुंबई, पनवेल, पेण, माणगाव', ft3:'लाइव्ह ट्रॅकिंग', ft3s:'कुटुंबाला बसचे लोकेशन पाठवा', ft4:'फोन आणि WhatsApp', ft4s:'खऱ्या माणसाशी बोला',
@@ -657,8 +704,8 @@ const MR = {
   wa_tip:'सीटबद्दल प्रश्न? आमच्याशी बोला', m_call:'कॉल', m_book:'सीट बुक करा'
 };
 const UI = {
-  en:{from:'from', checkSeats:'Check seats', left:n=>`Only ${n} seats left`, popular:'Most booked', departs:'Departs', toKonkan:'To Konkan & Goa', toMumbai:'To Mumbai via Panvel', book:'Book'},
-  mr:{from:'पासून', checkSeats:'सीट पहा', left:n=>`फक्त ${n} सीट शिल्लक`, popular:'सर्वाधिक बुकिंग', departs:'सुटते', toKonkan:'कोकण आणि गोव्याकडे', toMumbai:'पनवेलमार्गे मुंबईकडे', book:'बुक'}
+  en:{from:'from', checkSeats:'Check seats', left:n=>`Only ${n} seats left`, popular:'Most booked', departs:'Departs', types:'3 coach types', toKonkan:'To Konkan & Goa', toMumbai:'To Mumbai via Panvel', book:'Book'},
+  mr:{from:'पासून', checkSeats:'सीट पहा', left:n=>`फक्त ${n} सीट शिल्लक`, popular:'सर्वाधिक बुकिंग', departs:'सुटते', types:'3 प्रकारच्या बस', toKonkan:'कोकण आणि गोव्याकडे', toMumbai:'पनवेलमार्गे मुंबईकडे', book:'बुक'}
 };
 let lang = 'en';
 
@@ -671,26 +718,27 @@ document.getElementById('date').valueAsDate = new Date();
 /* ---------- route cards (fares + seats left) ---------- */
 const G = n => `https://gst-contracts.s3.ap-southeast-1.amazonaws.com/uploads/bcc/cms/asset/avatar/${n}`;
 const routes = [
-  ['Mumbai','Goa','5:30 – 9:15 PM', G('502978/gallery_g6.jpg')],
-  ['Mumbai','Sawantwadi','5:30 – 9:15 PM', G('502979/gallery_g7.jpg')],
-  ['Mumbai','Kudal','5:30 – 9:15 PM', G('502981/gallery_g8.jpg')],
-  ['Mumbai','Kankavli','5:30 – 9:15 PM', G('502967/gallery_g1.jpg')],
-  ['Mumbai','Chiplun','5:30 – 9:15 PM', G('502972/gallery_g2.jpg')],
-  ['Goa','Mumbai','4:15 & 5:00 PM', G('502973/gallery_g3.jpg')],
+  ['Mumbai','Goa','5:30 – 9:15 PM', G('502978/gallery_g6.jpg'), '#1F4FD6'],
+  ['Mumbai','Sawantwadi','5:30 – 9:15 PM', G('502979/gallery_g7.jpg'), '#16A34A'],
+  ['Mumbai','Kudal','5:30 – 9:15 PM', G('502981/gallery_g8.jpg'), '#EA580C'],
+  ['Mumbai','Kankavli','5:30 – 9:15 PM', G('502967/gallery_g1.jpg'), '#7C3AED'],
 ];
 const arrow = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const clock = '<svg class="i" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>';
 const bed = '<svg class="i" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
 function renderRoutes(){
   const u = UI[lang];
-  document.getElementById('routeCards').innerHTML = routes.map(([a,b,t,img],i)=>{
+  document.getElementById('routeCards').innerHTML = routes.map(([a,b,t,img,col],i)=>{
     const k = a+'-'+b, fare = CONFIG.fares[k], left = CONFIG.seatsLeft[k];
     const tag = left ? `<span class="tag hot">${u.left(left)}</span>` : (i===0 ? `<span class="tag">${u.popular}</span>` : '');
-    const price = fare ? `<div class="price"><b>₹${fare.toLocaleString('en-IN')}</b> ${u.from}</div>` : `<div class="price"><b style="font-size:16px">${u.checkSeats}</b></div>`;
+    const price = fare
+      ? `<div style="text-align:right"><small style="display:block">${u.from}</small><span class="amt" style="color:${col}">₹${fare.toLocaleString('en-IN')}</span></div>`
+      : `<span class="amt txt" style="color:${col}">${u.checkSeats} →</span>`;
     return `<a class="route reveal in" href="#book">
       <div class="img"><img loading="lazy" src="${img}" alt="${a} to ${b} bus">${tag}</div>
-      <div class="body"><div class="pair">${a} ${arrow} ${b}</div>${price}
-        <div class="meta"><span>${clock}${t}</span><span>${bed}AC · Sleeper</span></div></div></a>`;
+      <div class="body"><div class="pair">${a} ${arrow} ${b}</div>
+        <div class="row2"><span>${clock}${t}</span></div>
+        <div class="row2" style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line)"><span>${bed}${u.types}</span>${price}</div></div></a>`;
   }).join('');
 }
 
@@ -700,9 +748,18 @@ function renderFest(){
   const f = CONFIG.festivals[fest][lang];
   document.getElementById('festTabs').innerHTML = CONFIG.festivals.map((x,i)=>`<button class="${i===fest?'on':''}" data-i="${i}">${x[lang][0]}</button>`).join('');
   document.getElementById('festTitle').textContent = f[1];
-  document.getElementById('festText').textContent = f[2];
-  document.getElementById('festCta').textContent = f[3];
+  document.getElementById('festText').textContent = f[2] + (lang === 'mr' ? ' बुकिंग सुरू झाल्यावर WhatsApp वर कळवू.' : " We'll WhatsApp you when bookings open.");
 }
+
+/* ---------- hero tabs: bus tickets search here, the rest go to the quote form ---------- */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.tab !== 'bus'){
+    document.getElementById('htype').value = b.dataset.tab;
+    document.getElementById('hire').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+    setTimeout(() => document.querySelectorAll('.tabs button').forEach((x,i) => x.classList.toggle('on', i === 0)), 600);
+  }
+});
 document.getElementById('festTabs').onclick = e => { if (e.target.dataset.i){ fest = +e.target.dataset.i; renderFest(); } };
 
 /* ---------- timetable ---------- */
@@ -816,7 +873,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), 
 
 // scroll reveals + count-ups + corridor
 (() => {
-  const sel = ['.sec-row','.sec-head','.type','.offer','.why > div','.step','.quote','.gal img','.hire > *','details','.app','.alerts','.feature'];
+  const sel = ['.sec-row','.sec-head','.type','.deals','.why > div','.step','.quote','.gal img','.hire > *','details','.app','.feature'];
   const els = document.querySelectorAll(sel.join(','));
   els.forEach(el => {
     el.classList.add('reveal');
